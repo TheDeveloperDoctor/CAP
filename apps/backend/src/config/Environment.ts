@@ -1,5 +1,27 @@
-import 'dotenv/config';
+import path from 'node:path';
+import fs from 'node:fs';
+import dotenv from 'dotenv';
 import { z } from 'zod';
+
+// Resolve .env from cwd first, then walk up to support running scripts from
+// apps/backend/ while .env lives at the monorepo root.
+const candidates: string[] = (() => {
+  const list: string[] = [];
+  let dir = process.cwd();
+  for (let i = 0; i < 5; i += 1) {
+    list.push(path.join(dir, '.env'));
+    const parent = path.dirname(dir);
+    if (parent === dir) break;
+    dir = parent;
+  }
+  return list;
+})();
+for (const p of candidates) {
+  if (fs.existsSync(p)) {
+    dotenv.config({ path: p });
+    break;
+  }
+}
 
 const Schema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
