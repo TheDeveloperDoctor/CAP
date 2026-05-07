@@ -33,13 +33,13 @@ describe('AuthService', () => {
     const service = new AuthService(users, hasher, jwt);
 
     const hash = await hasher.hash('12345aA@');
-    await users.upsertByEmail('harisahmed510.00@gmail.com', hash);
+    await users.upsertByEmail('test@example.com', hash);
 
-    const result = await service.login('harisahmed510.00@gmail.com', '12345aA@');
-    expect(result.user.email).toBe('harisahmed510.00@gmail.com');
+    const result = await service.login('test@example.com', '12345aA@');
+    expect(result.user.email).toBe('test@example.com');
     expect(result.token).toMatch(/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/);
 
-    await expect(service.login('harisahmed510.00@gmail.com', 'wrong')).rejects.toThrow(
+    await expect(service.login('test@example.com', 'wrong')).rejects.toThrow(
       UnauthorizedError,
     );
     await expect(service.login('nope@example.com', 'any')).rejects.toThrow(UnauthorizedError);

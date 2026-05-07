@@ -90,7 +90,7 @@ Default seed credentials (override via `SEED_EMAIL` / `SEED_PASSWORD`):
 
 | | |
 |---|---|
-| Email | `harisahmed510.00@gmail.com` |
+| Email | `test@example.com` |
 | Password | `12345aA@` |
 
 ### Docker compose
@@ -152,7 +152,7 @@ All configuration is via environment variables, validated at boot by `Environmen
 | `JWT_TTL_SECONDS` | `86400` | Token lifetime (also used as cookie `Max-Age`). |
 | `COOKIE_SECURE` | `false` | Set to `true` behind HTTPS. |
 | `COOKIE_DOMAIN` | _unset_ | Optional cookie domain (e.g. `.cap.example.com`). |
-| `SEED_EMAIL` | `harisahmed510.00@gmail.com` | Email used by `npm run db:seed`. |
+| `SEED_EMAIL` | `test@example.com` | Email used by `npm run db:seed`. |
 | `SEED_PASSWORD` | `12345aA@` | Plaintext password — argon2id-hashed at seed time, never stored as-is. |
 
 ### Rate limiting
@@ -195,7 +195,7 @@ Common codes: `UNAUTHORIZED` (401), `VALIDATION_ERROR` (400), `NOT_FOUND` (404),
 ```bash
 curl -i -X POST http://localhost:8080/auth/login \
   -H 'content-type: application/json' \
-  -d '{"email":"harisahmed510.00@gmail.com","password":"12345aA@"}' \
+  -d '{"email":"test@example.com","password":"12345aA@"}' \
   -c cookies.txt
 ```
 

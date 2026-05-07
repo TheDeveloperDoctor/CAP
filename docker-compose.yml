@@ -58,7 +58,7 @@ services:
       DATABASE_PATH: /app/data/cap.db
       MIGRATIONS_DIR: /app/drizzle
       JWT_SECRET: ${JWT_SECRET}
-      SEED_EMAIL: ${SEED_EMAIL:-harisahmed510.00@gmail.com}
+      SEED_EMAIL: ${SEED_EMAIL:-test@example.com}
       SEED_PASSWORD: ${SEED_PASSWORD:-12345aA@}
     volumes:
       - cap-data:/app/data

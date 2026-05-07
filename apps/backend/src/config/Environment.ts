@@ -53,7 +53,7 @@ const Schema = z.object({
     .default(false),
   COOKIE_DOMAIN: z.string().optional(),
 
-  SEED_EMAIL: z.string().email().default('harisahmed510.00@gmail.com'),
+  SEED_EMAIL: z.string().email().default('test@example.com'),
   SEED_PASSWORD: z.string().min(8).default('12345aA@'),
 
   RATE_LIMIT_WINDOW_MS: z.coerce.number().int().positive().default(60_000),
